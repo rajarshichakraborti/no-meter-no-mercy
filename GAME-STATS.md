@@ -28,3 +28,29 @@ The directory marked all six destinations working on 30 December. The older Pick
 ## Measurement notes
 
 Use completed games per start and returning players where first-party aggregate metrics are available. For this snapshot those figures, unique player counts, and direct social attribution are **not verified**. A directory play counter should never be equated with any of them.
+
+## Performance trend
+
+Historical snapshots from the distribution log, compared with today's directory display (not newly acquired unique players):
+
+| Game | 29 Dec | 30 Dec | 31 Dec | Change vs 30 Dec |
+| --- | ---: | ---: | ---: | ---: |
+| No Meter, No Mercy | 709 | 840 | 996 | +156 |
+| For Your Tomorrow | 235 | 254 | 271 | +17 |
+| Pickle Game (working listing) | 23 | 57 | 98 | +41 |
+| **Subtotal** | **967** | **1,151** | **1,365** | **+214** |
+
+The three-game subtotal rose 18.6% between the recorded snapshots. As the directory's weekly counter can roll over, these differences are not a measured cohort of users.
+
+## Other distribution placements
+
+| Game | Joystumble listing | Last known status | Verified play count |
+| --- | --- | --- | --- |
+| No Meter, No Mercy | [Listing](https://joystumble.com/g/fe9e9zvm) | Published (30 Dec); not reverified 31 Dec | Unknown |
+| For Your Tomorrow | [Listing](https://joystumble.com/g/bzx4cgf4) | Published; page verified 31 Dec | Unknown |
+| Pickle Game | [Listing](https://joystumble.com/g/asxbv2k2) | Published (30 Dec); destination reported offline; not reverified 31 Dec | Unknown |
+| Cloud Kitchen Tycoon | [Listing](https://joystumble.com/g/p6eicxak) | Published (30 Dec); not reverified 31 Dec | Unknown |
+| PG Tycoon | [Listing](https://joystumble.com/g/bwebygbr) | Published (30 Dec); not reverified 31 Dec | Unknown |
+| Highway Rush | — | No comparable Joystumble play count verified | Unknown |
+
+For Your Tomorrow's Joystumble page was accessible on 31 December; the other four pages could not be rechecked through the public retrieval tool. Published does not establish a working game or measurable audience. No additional platform's traffic or social reach is included in the total without a verified metric. Pending listings are excluded.
