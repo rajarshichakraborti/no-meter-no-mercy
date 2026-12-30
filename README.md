@@ -42,3 +42,9 @@ Then open http://localhost:8000. Opening `index.html` directly will not work, be
 - three.js, MIT License
 
 These assets keep their own licences. Music, sound, shaders and game code were made for this project with Claude.
+
+## Public play statistics
+
+**31 December 2026 (IST):** [Browsergame.si](https://browsergame.si/games/no-meter-no-mercy) displays **996 plays this week** and **6 votes**. These are directory counters, not verified unique players, completed games or first-party game analytics.
+
+[Full game portfolio statistics](GAME-STATS.md).
