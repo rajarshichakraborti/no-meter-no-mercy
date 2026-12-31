@@ -1,0 +1,77 @@
+name: Daily game distribution
+on:
+  schedule:
+    - cron: '47 12 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/distribution.yml']
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check listings and recommend a play test
+        shell: python
+        run: |
+          import html, os, re
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          from urllib.request import Request, urlopen
+          
+          # Public listings only. Never follow a directory's outbound play counter.
+          games = [
+              ("No Meter, No Mercy", "no-meter-no-mercy", "rajarshichakraborti.github.io/no-meter-no-mercy/", "Alpine race"),
+              ("For Your Tomorrow", "for-your-tomorrow", "raj-sense.github.io/for-your-tommorow/", "Kohima"),
+              ("Highway Rush", "highway-rush", "ring-rush-india.raj-chakraborti.chatgpt.site/", "Highway Rush"),
+              ("Pickle Game", "pickle-game-2", "raj-sense.github.io/pickle-game/", "pickle"),
+              ("PG Tycoon", "pg-tycoon", "pg-tycoon.raj-chakraborti.chatgpt.site/", "PG Tycoon"),
+              ("Cloud Kitchen Tycoon", "cloud-kitchen-tycoon", "raj-sense.github.io/cloud-kitchen-tycoon/", "Cloud Kitchen"),
+          ]
+          
+          def fetch(url):
+              try:
+                  with urlopen(Request(url, headers={"User-Agent":"GameListingCheck/1.0"}), timeout=9) as response:
+                      return response.read(2000000).decode("utf-8","replace")
+              except (OSError, ValueError, EOFError):
+                  return ""
+          
+          def weekly(page):
+              plain = html.unescape(re.sub(r"<[^>]*>", " ", page))
+              match = re.search(r"\bPlayed\s+(\d{1,3}(?:,\d{3})+|\d+)\s+times?\s+this week\b", plain, re.I)
+              return int(match[1].replace(",", "")) if match else None
+          
+          def report(get):
+              lines = ["## Game distribution · " + datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%d %b %Y %H:%M IST"),
+                       "Browsergame.si weekly counters. Host checks only verify page text. Unique players, completions and retention are unknown.",
+                       "", "| Game | Weekly plays | Host check |", "| --- | ---: | --- |"]
+              ranked, issues = [], []
+              for name, slug, host, marker in games:
+                  url = "https://browsergame.si/games/" + slug
+                  count = weekly(get(url))
+                  ok = marker.lower() in get("https://" + host).lower()
+                  if not ok:
+                      issues.append(name)
+                  elif count is not None:
+                      ranked.append((count, name))
+                  lines.append(f"| [{name}]({url}) | {count if count is not None else 'Unknown'} | {'Page found' if ok else 'Verify manually'} |")
+              lines += ["", "### Next action"]
+              if issues:
+                  lines.append("Hold promotion until checked in a browser: " + ", ".join(issues) + ".")
+              if ranked:
+                  lines.append("Highest observed count among verified pages: **" + max(ranked)[1] +
+                               "**. Test a one-round challenge against the current pitch in comparable windows. Compare completions per 100 starts only with real gameplay data.")
+              else:
+                  lines.append("No comparable pages. Check directory access before selecting a game.")
+              lines.append("Review only. No posts, submissions or changes to game hosting.")
+              return "\n".join(lines)
+          
+          if __name__ == "__main__":
+              result = report(fetch)
+              print(result)
+              if os.getenv("GITHUB_STEP_SUMMARY"):
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+                      print(result, file=f)
+              if "No comparable pages." in result:
+                  raise SystemExit(1)
